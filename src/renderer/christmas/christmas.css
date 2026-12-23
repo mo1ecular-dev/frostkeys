@@ -1,0 +1,42 @@
+.xmas-static { display: block; pointer-events: none; }
+
+.xmas-lights { position: absolute; top: 0; overflow: hidden; pointer-events: none; }
+.xmas-lights > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xmas-wire { fill: none; stroke: #16331f; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.xmas-socket { fill: #1d4429; stroke: #0d2416; stroke-width: 0.4; }
+/* One layer per colour instead of one per bulb keeps the compositor work tiny. */
+.xmas-glow { animation: xmas-twinkle ease-in-out infinite alternate; will-change: opacity; }
+/* 24px is one stripe period of 16.97px seen along the bar. */
+@keyframes xmas-candy { to { translate: -24px 0; } }
+@keyframes xmas-twinkle {
+  0%, 18% { opacity: 1; }
+  62% { opacity: 0.5; }
+  100% { opacity: 0.86; }
+}
+
+.xmas-snowcap { position: absolute; inset: 0 0 auto; height: 0; pointer-events: none; }
+.xmas-snowcap svg { display: block; }
+
+.xmas-candy { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.xmas-candy::before {
+  content: '';
+  position: absolute;
+  inset: 0 -24px 0 0;
+  background: repeating-linear-gradient(-45deg, #fff6f0 0 5px, #e8424a 5px 11px, #fff6f0 11px 13px, #38a06c 13px 15px, #fff6f0 15px 16.97px);
+}
+.xmas-candy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 45%, rgb(60 0 10 / 0.28));
+}
+.xmas-candy[data-moving]::before { animation: xmas-candy 1.1s linear infinite; }
+
+/* The window is in the background. */
+[data-still] .xmas-glow, .xmas-candy[data-moving][data-still]::before { animation-play-state: paused; }
+:root[data-motion='off'] .xmas-glow,
+:root[data-motion='off'] .xmas-candy[data-moving]::before { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root .xmas-glow, :root .xmas-candy[data-moving]::before { animation: none; }
+}

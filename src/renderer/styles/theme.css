@@ -1,0 +1,8 @@
+/* The mint of the progress ring, and the orange to blue light caught in the toggle. christmas/tokens.css replaces these. */
+:root {
+  --accent: #6bff9e;
+  --accent-2: #c5ffdc;
+  --accent-glow: rgb(107 255 158 / 0.35);
+  --caustic-a: #ff8a4c;
+  --caustic-b: #6fa8ff;
+}

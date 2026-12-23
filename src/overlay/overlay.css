@@ -1,0 +1,17 @@
+@font-face { font-family: Poppins; font-weight: 400; src: url('../renderer/fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 500; src: url('../renderer/fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; overflow: hidden; background: transparent; }
+body { font: 400 14px/1.3 Poppins, 'Segoe UI', sans-serif; color: #fff; user-select: none; cursor: default; }
+.hud { position: relative; margin: 6px; height: 68px; display: flex; align-items: center; gap: 12px; padding: 0 9px; border-radius: 34px; background: linear-gradient(120deg, rgb(47 45 56 / 0.9), rgb(74 62 62 / 0.88)); box-shadow: inset 0 0 18px rgb(255 255 255 / 0.13); -webkit-app-region: drag; }
+.hud::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(to bottom right, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.25) 24%, rgb(255 255 255 / 0.08) 50%, rgb(255 255 255 / 0.25) 76%, rgb(255 255 255 / 0.75)); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.dot { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 4px var(--accent); }
+.dot.is-picking { box-shadow: none; color: var(--accent); }
+.dot.is-recording { box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.4); }
+.dot.is-recording::after { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #ff5b4d; animation: beat 1.1s ease-in-out infinite alternate; }
+@keyframes beat { to { opacity: 0.45; } }
+.hud-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hud-text b { font-weight: 500; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-text small { font-size: 12.5px; color: rgb(255 255 255 / 0.76); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.hud button { -webkit-app-region: no-drag; flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; color: inherit; background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26); }
+.hud button:hover { background: rgb(255 255 255 / 0.28); }

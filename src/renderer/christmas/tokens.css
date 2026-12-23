@@ -1,0 +1,8 @@
+/* Candle gold for progress and focus, with berry and pine as the two ends of the caustic. */
+:root[data-theme='christmas'] {
+  --accent: #ffcb6b;
+  --accent-2: #fff0c8;
+  --accent-glow: rgb(255 203 107 / 0.35);
+  --caustic-a: #ff6a62;
+  --caustic-b: #58dba2;
+}
